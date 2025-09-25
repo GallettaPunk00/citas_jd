@@ -1,0 +1,67 @@
+-- Esquema para Trip Buddy (viajes)
+
+SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0;
+SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0;
+SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
+
+-- -----------------------------------------------------
+-- Schema trip_buddy
+-- -----------------------------------------------------
+DROP SCHEMA IF EXISTS `trip_buddy` ;
+CREATE SCHEMA IF NOT EXISTS `trip_buddy` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci ;
+USE `trip_buddy` ;
+
+-- -----------------------------------------------------
+-- Table `trip_buddy`.`users`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `trip_buddy`.`users` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `first_name` VARCHAR(100) NOT NULL,
+  `last_name` VARCHAR(100) NOT NULL,
+  `email` VARCHAR(255) NOT NULL,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE INDEX `email_unique` (`email` ASC) VISIBLE
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- -----------------------------------------------------
+-- Table `trip_buddy`.`trips`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `trip_buddy`.`trips` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `destination` VARCHAR(255) NOT NULL,
+  `description` TEXT NOT NULL,
+  `start_date` DATE NOT NULL,
+  `end_date` DATE NOT NULL,
+  `creator_id` INT NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  INDEX `fk_trips_users_idx` (`creator_id` ASC) VISIBLE,
+  CONSTRAINT `fk_trips_users`
+    FOREIGN KEY (`creator_id`) REFERENCES `trip_buddy`.`users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- -----------------------------------------------------
+-- Table `trip_buddy`.`trip_joins`
+-- -----------------------------------------------------
+CREATE TABLE IF NOT EXISTS `trip_buddy`.`trip_joins` (
+  `id` INT NOT NULL AUTO_INCREMENT,
+  `user_id` INT NOT NULL,
+  `trip_id` INT NOT NULL,
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_user_trip` (`user_id`,`trip_id`),
+  INDEX `fk_joins_user_idx` (`user_id` ASC) VISIBLE,
+  INDEX `fk_joins_trip_idx` (`trip_id` ASC) VISIBLE,
+  CONSTRAINT `fk_joins_user`
+    FOREIGN KEY (`user_id`) REFERENCES `trip_buddy`.`users` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_joins_trip`
+    FOREIGN KEY (`trip_id`) REFERENCES `trip_buddy`.`trips` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+SET SQL_MODE=@OLD_SQL_MODE;
+SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS;
+SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS;

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trip Buddy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body class="page">
+    <nav class="navbar">
+      <div class="container">
+        <a class="brand" href="/">Trip Buddy</a>
+        <div class="nav-actions">
+          <a class="btn btn-outline" href="/auth">Login</a>
+          <a class="btn btn-warn" href="/auth">Registrar</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-list">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}
+      <div class="hero">
+        <h1>Bienvenido a Trip Buddy</h1>
+        <p class="muted">Comencemos creando autenticación y el dashboard.</p>
+      </div>
+      {% endblock %}
+    </main>
+  </body>
+  </html>
+

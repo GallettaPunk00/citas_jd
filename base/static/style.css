@@ -1,0 +1,74 @@
+
+/* === GLOBAL RESET === */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body.page {
+  margin: 0;
+  background: rgb(216, 216, 216);
+  color: black;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* === LAYOUT === */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.main {
+  padding: 24px 0;
+}
+
+.hero {
+  text-align: center;
+  padding: 56px 0;
+}
+
+.hero .muted {
+  color: var(--muted);
+}
+
+/* === NAVBAR === */
+.navbar {
+  background: rgb(190, 190, 190);
+  border-bottom: 1px solid rgb(61, 0, 0);
+}
+
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+}
+
+.brand {
+  color: rgb(110, 75, 0);
+  text-decoration: none;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* === BUTTONS === */
+.btn {
+  display: inline-block;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  background: transparent;
+  color: rgb(211, 14, 0);
+  border: 1px solid rgb(126, 0, 0);
+}

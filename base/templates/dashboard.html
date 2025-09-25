@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="mb-0">Travel Dashboard</h4>
+  <div class="d-flex gap-2">
+    <a class="btn btn-primary btn-sm" href="/addtrip">Agregar Viaje</a>
+    <a class="btn btn-outline-secondary btn-sm" href="/logout">Logout</a>
+  </div>
+  </div>
+
+<div class="row g-4">
+  <div class="col-12 col-lg-6">
+    <h6>Tus Calendarios de Viaje</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for t in trips_mine or [] %}
+          <tr>
+            <td><a href="/view/{{ t.id }}">{{ t.destination }}</a></td>
+            <td>{{ t.start_date }}</td>
+            <td>{{ t.end_date }}</td>
+            <td>
+              {% if t.creator_id == session.get('user_id') %}
+                <form class="d-inline" method="post" action="/delete/{{ t.id }}">
+                  <button class="btn btn-link p-0">Cancelar Delete</button>
+                </form>
+              {% else %}
+                <form class="d-inline" method="post" action="/cancel/{{ t.id }}">
+                  <button class="btn btn-link p-0">Cancelar</button>
+                </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-muted">Sin viajes aún.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-6">
+    <h6>Viajes de Otros Usuarios</h6>
+    <div class="table-responsive">
+      <table class="table table-sm align-middle">
+        <thead>
+          <tr>
+            <th>Descripción</th>
+            <th>Inicio</th>
+            <th>Fin</th>
+            <th>¿Unirte?</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for t in trips_others or [] %}
+          <tr>
+            <td><a href="/view/{{ t.id }}">{{ t.destination }}</a></td>
+            <td>{{ t.start_date }}</td>
+            <td>{{ t.end_date }}</td>
+            <td>
+              <form class="d-inline" method="post" action="/join/{{ t.id }}">
+                <button class="btn btn-link p-0">Unirse</button>
+              </form>
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="4" class="text-muted">No hay viajes disponibles.</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
