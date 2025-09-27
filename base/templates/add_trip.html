@@ -1,31 +1,41 @@
-{% extends "base.html" %}
-{% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-  <h4 class="mb-0">Agregar Viaje</h4>
-  <a class="btn btn-outline-secondary btn-sm" href="/travels">Volver</a>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Trip</title>
+</head>
+<body>
+  {% extends "base.html" %}
+  {% block content %}
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h4 class="mb-0">Agregar Viaje</h4>
+    <a class="btn btn-outline-secondary btn-sm" href="/travels">Volver</a>
+  </div>
+  
+  <form method="post" action="/addtrip" class="row g-3">
+    <div class="col-12 col-md-6">
+      <label class="form-label">Destino</label>
+      <input name="destination" class="form-control" required />
+    </div>
+    <div class="col-12">
+      <label class="form-label">Descripción</label>
+      <textarea name="description" class="form-control" rows="3" required></textarea>
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label">Fecha Inicio</label>
+      <input type="date" name="start_date" class="form-control" required />
+    </div>
+    <div class="col-12 col-md-3">
+      <label class="form-label">Fecha Fin</label>
+      <input type="date" name="end_date" class="form-control" required />
+    </div>
+    <div class="col-12">
+      <button class="btn btn-primary">Crear</button>
+    </div>
+  </form>
+  {% endblock %}
 
-<form method="post" action="/addtrip" class="row g-3">
-  <div class="col-12 col-md-6">
-    <label class="form-label">Destino</label>
-    <input name="destination" class="form-control" required />
-  </div>
-  <div class="col-12">
-    <label class="form-label">Descripción</label>
-    <textarea name="description" class="form-control" rows="3" required></textarea>
-  </div>
-  <div class="col-12 col-md-3">
-    <label class="form-label">Fecha Inicio</label>
-    <input type="date" name="start_date" class="form-control" required />
-  </div>
-  <div class="col-12 col-md-3">
-    <label class="form-label">Fecha Fin</label>
-    <input type="date" name="end_date" class="form-control" required />
-  </div>
-  <div class="col-12">
-    <button class="btn btn-primary">Crear</button>
-  </div>
-</form>
-{% endblock %}
 
-
+</body>
+</html>
